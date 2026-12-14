@@ -54,6 +54,13 @@ python nero_guard.py
 
 Press `Ctrl+C` to stop monitoring. Activity logs are written to `logs/nero_guard.log`.
 
+## Test results
+
+A deletion-alert test was performed on a Windows 11 laptop. The tested local build detected the deletion event and delivered an email notification containing the event type, file path, and timestamp. This documents only the specific workflow tested; creation, modification, and restart behavior still require separate tests.
+
+- [Read the deletion-alert test report](docs/test-reports/2026-12-15-deletion-alert.md)
+- [View the redacted deletion-alert screenshot](docs/evidence/neroguard-deletion-alert-redacted.png)
+
 ## Privacy and authorization
 
 Use NeroGuard only on a device and folders you own or are explicitly authorized to monitor. Tell affected users what is monitored and what information is emailed. Email alerts contain the event type, file path, and timestamp. File contents are not uploaded.
