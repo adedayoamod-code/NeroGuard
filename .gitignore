@@ -1,0 +1,21 @@
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+config.json
+
+# Local monitored data and runtime output
+Company Files/
+logs/
+*.log
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
