@@ -32,7 +32,7 @@ Verify that NeroGuard detects a file deletion in the monitored folder and sends 
 
 A screenshot of the received alert was captured during the test. Before publishing the screenshot, redact the computer name, logged-in username, MAC address, local IP address, and public IP address. Keep only the relevant alert subject, event type, test filename, and timestamp visible.
 
-The screenshot has not been added to this repository in this commit.
+The redacted screenshot is stored at `docs/evidence/neroguard-deletion-alert-redacted.png`. Device and network identifiers were removed before publication.
 
 ## 5. Conclusion
 
