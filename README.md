@@ -7,7 +7,8 @@ NeroGuard is a transparent, owner-authorized file-change monitor. It watches a f
 - Monitors a selected folder and its subfolders.
 - Logs file activity locally in the `logs/` directory.
 - Optionally sends email alerts using SMTP credentials supplied through environment variables.
-- Does not create fake/decoy files, collect public IP/MAC addresses, or contact a remote control sheet.
+- Supports GitHub-based remote ACTIVE/PAUSED control through `control.json`.
+- Does not create fake/decoy files or collect public IP/MAC addresses.
 
 ## Requirements
 
@@ -46,17 +47,49 @@ $env:NEROGUARD_ALERT_EMAIL = "your-alert-inbox@example.com"
 
 Replace example values with your own. Never share your password or commit real credentials. The `.env.example` file contains placeholders only.
 
+## GitHub remote Pause/Resume
+
+NeroGuard reads the `status` field from [control.json](control.json) on the repository's `main` branch every 15 seconds.
+
+1. Open the repository on GitHub and select `control.json`.
+2. Click the pencil (Edit) button.
+3. Set the value to `"PAUSED"` to stop folder monitoring, or `"ACTIVE"` to resume it.
+4. Commit the change to the `main` branch.
+5. The running NeroGuard process checks for the new setting within approximately 15 seconds.
+
+Example paused file:
+
+```json
+{
+  "status": "PAUSED"
+}
+```
+
+Example active file:
+
+```json
+{
+  "status": "ACTIVE"
+}
+```
+
+The default state is `PAUSED`. If GitHub cannot be reached or the control file is invalid, monitoring stays paused (fail-closed). The Python process remains running so it can check again. To stop the process completely, press `Ctrl+C` in its terminal.
+
+This control file is publicly readable because this repository is public. Only people with write access to the repository can commit changes to its `main` branch. Do not put passwords, tokens, private information, or device identifiers in the control file.
+
+You can override the control file URL with the `NEROGUARD_CONTROL_URL` environment variable if you later move it.
+
 ## Run
 
 ```bash
 python nero_guard.py
 ```
 
-Press `Ctrl+C` to stop monitoring. Activity logs are written to `logs/nero_guard.log`.
+Activity logs are written to `logs/nero_guard.log`.
 
 ## Test results
 
-A deletion-alert test was performed on a Windows 11 laptop. The tested local build detected the deletion event and delivered an email notification containing the event type, file path, and timestamp. This documents only the specific workflow tested; creation, modification, and restart behavior still require separate tests.
+A deletion-alert test was performed on a Windows 11 laptop. The tested local build detected the deletion event and delivered an email notification containing the event type, file path, and timestamp. This documents only the specific workflow tested; GitHub remote pause/resume must be tested separately on the updated build.
 
 - [Read the deletion-alert test report](docs/test-reports/2026-12-15-deletion-alert.md)
 - [View the redacted deletion-alert screenshot](docs/evidence/neroguard-deletion-alert-redacted.png)
